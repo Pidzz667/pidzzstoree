@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Sedang Dalam Pemeliharaan</title>
+    <!-- Mengambil Font Modern dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --wa-green: #25D366;
+            --wa-green-hover: #1ebe5d;
+            --accent-glow: rgba(37, 211, 102, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efek Cahaya Latar Belakang */
+        .ambient-light {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: var(--accent-glow);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 44px 32px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Badge Status Offline */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Ikon Utama */
+        .icon-wrapper {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .icon-wrapper svg {
+            width: 36px;
+            height: 36px;
+            color: #38bdf8;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        /* Tombol Saluran WhatsApp */
+        .wa-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            background-color: var(--wa-green);
+            color: #062c15;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 16px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4);
+        }
+
+        .wa-button:hover {
+            background-color: var(--wa-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(37, 211, 102, 0.55);
+        }
+
+        .wa-button:active {
+            transform: translateY(0);
+        }
+
+        .wa-button svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            font-size: 0.82rem;
+            color: #64748b;
+        }
+
+        /* Animasi */
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 36px 22px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light"></div>
+
+    <main class="container">
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            Sistem Sedang Offline
+        </div>
+
+        <div class="icon-wrapper">
+            <!-- Ikon Maintenance / Server -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
+            </svg>
+        </div>
+
+        <h1>Website Sedang Offline</h1>
+        <p>
+            Kami sedang melakukan pembaruan dan peningkatan sistem agar layanan kami lebih optimal. Untuk mendapatkan informasi terbaru saat website kembali online, silakan bergabung ke saluran resmi kami.
+        </p>
+
+        <!-- Tombol Saluran WhatsApp -->
+        <a href="https://whatsapp.com/channel/0029Vb8WZbAH5JLwJzymm90G" target="_blank" rel="noopener noreferrer" class="wa-button">
+            <!-- Ikon WhatsApp -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.663-1.037-5.167-2.921-7.051A9.904 9.904 0 0 0 12.031 2zm5.822 14.281c-.246.693-1.431 1.325-1.989 1.409-.513.077-1.163.109-1.876-.117-.432-.137-.987-.32-1.698-.627-2.988-1.29-4.939-4.303-5.088-4.502-.149-.199-1.215-1.616-1.215-3.083 0-1.467.768-2.188 1.041-2.487.273-.299.596-.374.795-.374.199 0 .398.002.572.01.183.009.429-.07.671.512.248.597.844 2.062.918 2.212.075.149.124.324.025.523-.099.199-.149.324-.298.498-.149.174-.314.389-.448.523-.149.149-.304.311-.131.61.174.299.772 1.274 1.658 2.063 1.139 1.015 2.099 1.33 2.398 1.479.298.149.473.124.647-.075.174-.199.746-.871.945-1.17.199-.299.398-.249.671-.149.273.1 1.739.821 2.038.97.298.149.497.224.572.348.074.125.074.722-.172 1.415z"/>
+            </svg>
+            Gabung Saluran WhatsApp
+        </a>
+
+        <div class="footer-note">
+            Terima kasih atas kesabaran dan dukungan Anda.
+        </div>
+    </main>
+
+</body>
+</html>
