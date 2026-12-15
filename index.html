@@ -1,16 +1,251 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snake</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sedang Dalam Perbaikan - ID Cantik</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'spin-reverse-slow': 'spin-reverse 6s linear infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 3s infinite',
+                    },
+                    keyframes: {
+                        'spin-reverse': {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 0.4, transform: 'scale(1)' },
+                            '50%': { opacity: 0.8, transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-  <canvas id="canvas"></canvas>
-  <script src="render.js"></script><!-- defines canvas, ctx, draw() -->
-  <script src="input.js"></script><!-- attaches keyboard + touch listeners -->
-  <script src="game.js"></script> <!-- state, loop, boot -->
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden selection:bg-emerald-500 selection:text-white">
 
+    <!-- Latar Belakang Dekoratif (Cahaya Ambient & Grid) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Cahaya Blur Emerald -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 bg-emerald-600/20 rounded-full blur-3xl animate-pulse-glow"></div>
+        <!-- Cahaya Blur Cyan/Teal -->
+        <div class="absolute bottom-0 right-0 w-80 h-80 sm:w-[30rem] sm:h-[30rem] bg-teal-500/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 1.5s;"></div>
+        <!-- Pola Grid Halus -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-30"></div>
+    </div>
+
+    <!-- Header / Brand Bar -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 flex justify-between items-center">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                <i class="fa-solid fa-sparkles text-slate-950 text-sm"></i>
+            </div>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">ID Cantik</span>
+        </div>
+        
+        <!-- Badge Status -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span>Pemeliharaan Sistem</span>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
+        <div class="w-full max-w-2xl bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl shadow-black/50 text-center">
+            
+            <!-- Ilustrasi Animasi Perbaikan -->
+            <div class="relative w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-6 sm:mb-8 flex items-center justify-center animate-float">
+                <!-- Lingkaran Cahaya Belakang -->
+                <div class="absolute inset-2 bg-gradient-to-tr from-emerald-500/20 to-teal-400/20 rounded-full blur-xl"></div>
+                
+                <!-- SVG Roda Gigi & Kunci Pas -->
+                <svg class="w-full h-full drop-shadow-xl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Roda Gigi Besar (Berputar Searah Jarum Jam) -->
+                    <g class="origin-[85px_95px] animate-spin-slow">
+                        <circle cx="85" cy="95" r="36" stroke="#10b981" stroke-width="10" stroke-dasharray="14 8"/>
+                        <circle cx="85" cy="95" r="22" fill="#0f172a" stroke="#34d399" stroke-width="4"/>
+                        <circle cx="85" cy="95" r="8" fill="#10b981"/>
+                    </g>
+                    
+                    <!-- Roda Gigi Kecil (Berputar Berlawanan Arah) -->
+                    <g class="origin-[135px_125px] animate-spin-reverse-slow">
+                        <circle cx="135" cy="125" r="22" stroke="#2dd4bf" stroke-width="8" stroke-dasharray="10 6"/>
+                        <circle cx="135" cy="125" r="12" fill="#0f172a" stroke="#5eead4" stroke-width="3"/>
+                        <circle cx="135" cy="125" r="4" fill="#2dd4bf"/>
+                    </g>
+
+                    <!-- Ikon Obeng / Kunci Pas Melayang -->
+                    <g transform="translate(110, 45) rotate(15)">
+                        <rect x="0" y="0" width="38" height="12" rx="6" fill="#f59e0b" />
+                        <path d="M36 6H56" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M54 2L62 6L54 10V2Z" fill="#cbd5e1"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Judul Utama -->
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3 sm:mb-4 leading-tight">
+                Website Sedang Dalam <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Perbaikan</span>
+            </h1>
+
+            <!-- Deskripsi -->
+            <p class="text-slate-400 text-sm sm:text-base max-w-lg mx-auto mb-6 sm:mb-8 leading-relaxed">
+                Kami sedang melakukan peningkatan sistem dan pembaruan fitur demi kenyamanan Anda. Silakan bergabung ke saluran resmi kami untuk info pembaruan atau hubungi admin jika ada kebutuhan mendesak.
+            </p>
+
+            <!-- Bar Progres Simulasi -->
+            <div class="max-w-md mx-auto mb-8 sm:mb-10 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80">
+                <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
+                    <span class="text-slate-300 font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-code-branch text-emerald-400"></i>
+                        <span id="status-text">Mengoptimalkan server & database...</span>
+                    </span>
+                    <span id="progress-percent" class="font-display font-bold text-emerald-400">85%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-700 ease-out" style="width: 85%"></div>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Utama (CTA) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+                <!-- Tombol Saluran WhatsApp ID Cantik -->
+                <a href="https://whatsapp.com/channel/0029Vb8WZbAH5JLwJzymm90G" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all duration-200 active:scale-[0.98]">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Saluran ID Cantik</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                </a>
+
+                <!-- Tombol Hubungi WA Admin -->
+                <a href="https://wa.me/6285816148963?text=Halo%20Admin%20ID%20Cantik,%20saya%20ingin%20bertanya%20mengenai%20website%20yang%20sedang%20maintenance." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 text-white font-semibold text-sm sm:text-base transition-all duration-200 active:scale-[0.98]">
+                    <i class="fa-solid fa-headset text-emerald-400 text-lg"></i>
+                    <span>Chat WA Admin</span>
+                </a>
+            </div>
+
+            <!-- Info Nomor Admin & Tombol Salin Cepat -->
+            <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm text-slate-400">
+                <span>Nomor WhatsApp Admin:</span>
+                <div class="inline-flex items-center gap-2 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
+                    <span id="admin-phone" class="font-mono font-medium text-slate-200">0858-1614-8963</span>
+                    <button onclick="copyPhoneNumber()" 
+                            class="text-emerald-400 hover:text-emerald-300 p-1 rounded-lg hover:bg-slate-800 transition-colors" 
+                            title="Salin Nomor Admin">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Notifikasi Toast (Pengganti alert) -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-slate-800 border border-emerald-500/40 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">Nomor admin berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pb-6 text-center text-xs sm:text-sm text-slate-500">
+        <p>&copy; <span id="current-year"></span> <strong class="text-slate-400 font-medium">ID Cantik</strong>. Seluruh hak cipta dilindungi.</p>
+    </footer>
+
+    <!-- Script Interaktif -->
+    <script>
+        // Set tahun otomatis di footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Simulasi perubahan status progres halus agar halaman terasa hidup
+        const statuses = [
+            { text: "Mengoptimalkan server & database...", percent: "85%" },
+            { text: "Memperbarui sistem keamanan...", percent: "88%" },
+            { text: "Menyiapkan tampilan baru...", percent: "92%" },
+            { text: "Pengecekan akhir sistem...", percent: "95%" }
+        ];
+        
+        let currentIndex = 0;
+        const statusTextEl = document.getElementById('status-text');
+        const progressPercentEl = document.getElementById('progress-percent');
+        const progressBarEl = document.getElementById('progress-bar');
+
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % statuses.length;
+            statusTextEl.textContent = statuses[currentIndex].text;
+            progressPercentEl.textContent = statuses[currentIndex].percent;
+            progressBarEl.style.width = statuses[currentIndex].percent;
+        }, 4500);
+
+        // Fungsi untuk menyalin nomor WhatsApp Admin dengan aman
+        function copyPhoneNumber() {
+            const phoneNumber = "085816148963";
+            
+            // Membuat elemen input sementara untuk penyalinan lintas browser/iframe
+            const tempInput = document.createElement("input");
+            tempInput.value = phoneNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999); // Untuk perangkat mobile
+            
+            try {
+                document.execCommand("copy");
+                showToast("Nomor WA Admin (085816148963) disalin!");
+            } catch (err) {
+                showToast("Gagal menyalin nomor.");
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        // Menampilkan notifikasi toast kustom
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+    </script>
 </body>
 </html>
